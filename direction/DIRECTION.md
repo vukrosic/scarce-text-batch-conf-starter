@@ -1,0 +1,7 @@
+# Research direction
+
+- Question (one sentence): At a fixed number of training sequences, how does the best batch size change as the unique text shrinks?
+- One-sentence result: At 1,968 sequences run to the end, the best batch stays at about 6-7 sequences up to 4 passes and then grows roughly in proportion to passes, to 41 at 12 passes, the opposite sign to the tuned-epoch fit of Min (2026).
+- Findings (numbers, runs, how they were checked): 358 runs (274 reused, 84 new on a rented CPU server), every cell at its own best learning rate (parabola vertex, none at a sweep end), best batch per level from a parabola in log batch (all interior): 7.3, 6.1, 5.5, 6.3, 13.4, 25.4, 41.3 at 1, 2, 3, 4, 6, 8, 12 passes. Five published rules give up 0.06-0.11 in loss at 12 passes; a knee rule fitted in sample gives up at most 0.003. Best learning rate falls 7-8x from 1 to 12 passes at batch 2-8 but 3.5-4.5x at batch 16-64; the validation minus trained-text gap does not shrink with batch. Checked by 2 reruns before the grid and 12 reproduce reruns, all matching within 0.0001.
+- Who it is for (one sentence): Anyone training a small model on a fixed budget of a scarce corpus (a low-resource language, a narrow domain, a private dataset) who must pick the batch without early stopping.
+- What is not shown yet: early stopping (the setting of Min 2026), weight decay, other widths and depths, more than 12 passes, Adam on every layer, GPU sizes.

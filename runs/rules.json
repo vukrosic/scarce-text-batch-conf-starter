@@ -1,0 +1,135 @@
+[
+ {
+  "name": "Constant (batch set by total tokens)",
+  "cite": "Bergsma et al. 2025",
+  "arxiv": "2505.13738",
+  "about": "best batch is a power of total tokens; total tokens are fixed here",
+  "mean_excess": 0.013082535897000369,
+  "max_excess": 0.061584893572613986,
+  "excess_12pass": 0.061584893572613986,
+  "outside": 0,
+  "pred": {
+   "10496": 7.28,
+   "15744": 7.28,
+   "20992": 7.28,
+   "31488": 7.28,
+   "41984": 7.28,
+   "62976": 7.28,
+   "125952": 7.28
+  }
+ },
+ {
+  "name": "Tuned-epoch fit, B ~ Du^0.357",
+  "cite": "Min 2026",
+  "arxiv": "2610.15965",
+  "about": "Eq. 5: best batch grows with unique data",
+  "mean_excess": 0.025918840301532877,
+  "max_excess": 0.0929559430124165,
+  "excess_12pass": 0.0929559430124165,
+  "outside": 0,
+  "pred": {
+   "10496": 3.0,
+   "15744": 3.47,
+   "20992": 3.84,
+   "31488": 4.44,
+   "41984": 4.92,
+   "62976": 5.68,
+   "125952": 7.28
+  }
+ },
+ {
+  "name": "Critical batch from loss, B ~ L^-4.76",
+  "cite": "Kaplan et al. 2020",
+  "arxiv": "2001.08361",
+  "about": "B_crit proportional to L^(-1/0.21); higher loss, smaller batch",
+  "mean_excess": 0.025171214213648492,
+  "max_excess": 0.0927904990461581,
+  "excess_12pass": 0.0927904990461581,
+  "outside": 0,
+  "pred": {
+   "10496": 3.01,
+   "15744": 3.58,
+   "20992": 4.04,
+   "31488": 5.17,
+   "41984": 5.7,
+   "62976": 6.35,
+   "125952": 7.28
+  }
+ },
+ {
+  "name": "Effective data, B ~ D'^0.4",
+  "cite": "Muennighoff et al. 2023",
+  "arxiv": "2305.16264",
+  "about": "total-token batch power 0.4 applied to effective data D' (R* = 15.4)",
+  "mean_excess": 0.01443813130749394,
+  "max_excess": 0.06585556303836526,
+  "excess_12pass": 0.06585556303836526,
+  "outside": 0,
+  "pred": {
+   "10496": 6.45,
+   "15744": 6.75,
+   "20992": 6.91,
+   "31488": 7.08,
+   "41984": 7.16,
+   "62976": 7.23,
+   "125952": 7.28
+  }
+ },
+ {
+  "name": "Batch proportional to training-set size",
+  "cite": "Smith and Le 2018",
+  "arxiv": "1710.06451",
+  "about": "optimal batch grows linearly with the number of distinct examples",
+  "mean_excess": 0.04796518094346285,
+  "max_excess": 0.10740521885270482,
+  "excess_12pass": 0.10740521885270482,
+  "outside": 4,
+  "pred": {
+   "10496": 0.61,
+   "15744": 0.91,
+   "20992": 1.21,
+   "31488": 1.82,
+   "41984": 2.43,
+   "62976": 3.64,
+   "125952": 7.28
+  }
+ },
+ {
+  "name": "Fixed steps per pass, B ~ passes",
+  "cite": "(no source; control)",
+  "arxiv": "",
+  "about": "each pass over the unique text gets the 1-pass number of steps",
+  "mean_excess": 0.017703094543840208,
+  "max_excess": 0.029620588082145183,
+  "excess_12pass": 0.0038031623676033632,
+  "outside": 1,
+  "pred": {
+   "10496": 87.36,
+   "15744": 58.24,
+   "20992": 43.68,
+   "31488": 29.12,
+   "41984": 21.84,
+   "62976": 14.56,
+   "125952": 7.28
+  }
+ },
+ {
+  "name": "Knee rule (in sample)",
+  "cite": "this pack",
+  "arxiv": "",
+  "about": "B = A up to 2.9 passes, then A (passes/2.9)^1.10",
+  "mean_excess": 0.0009467621985440441,
+  "max_excess": 0.002473368720735891,
+  "excess_12pass": 0.0003856109399693608,
+  "outside": 0,
+  "pred": {
+   "10496": 34.33,
+   "15744": 21.98,
+   "20992": 16.02,
+   "31488": 10.25,
+   "41984": 7.47,
+   "62976": 7.28,
+   "125952": 7.28
+  }
+ }
+]
